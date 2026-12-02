@@ -1,0 +1,72 @@
+room:
+  x: [-5.0, 5.0]
+  y: [-5.0, 5.0]
+  z: [-5.0, 5.0]
+  ##there is also a 0.2m thick wall around the room, so the actual flying space is [-4.8, 4.8] in x/y/z
+  walls: true
+
+start: [-3.75, 3.75, -3.75] 
+start_range: [[-4.5, -3.0], [3.0, 4.5], [-4.5, -3.0]]   
+# box:      center [x, y, z], size [sx, sy, sz]
+# cylinder: center [x, y], radius, z_range [z_min, z_max]
+obstacles:
+#fixed ones
+  ##for goals
+  - {type: cylinder, center: [4.0, 4.0], radius: 0.4, z_range: [-5, 2.3], fixed: true}
+  - {type: cylinder, center: [4.0, 4.0], radius: 0.4, z_range: [3.7, 5], fixed: true}
+
+  - {type: cylinder, center: [-2.0, 0.0], radius: 0.4, z_range: [-5, -0.7], fixed: true}
+  - {type: cylinder, center: [-2.0, 0.0], radius: 0.4, z_range: [0.7, 5], fixed: true}
+
+  - {type: cylinder, center: [1.0, -3.0], radius: 0.4, z_range: [-5, -3.2], fixed: true}
+  - {type: cylinder, center: [1.0, -3.0], radius: 0.4, z_range: [-1.8, 5], fixed: true}
+  ##obstacles
+  - {type: cylinder, center: [5.0, 4.0], radius: 0.4, z_range: [-5, 5], fixed: true}
+  - {type: cylinder, center: [3.0, 4.0], radius: 0.4, z_range: [-5, 5], fixed: true}
+  - {type: cylinder, center: [2.0, 4.0], radius: 0.4, z_range: [-5, 5], fixed: true}
+  - {type: cylinder, center: [2.0, 2.0], radius: 0.4, z_range: [-5, 5], fixed: true}
+  - {type: cylinder, center: [-3.0, 1.0], radius: 0.4, z_range: [-5, 5], fixed: true}
+  - {type: cylinder, center: [0.0, 4.0], radius: 0.4, z_range: [-5, 5], fixed: true}
+  - {type: cylinder, center: [-1.0, 4.0], radius: 0.4, z_range: [-5, 5], fixed: true}
+  - {type: cylinder, center: [-2.0, -3.0], radius: 0.4, z_range: [-5, 5], fixed: true}
+  - {type: cylinder, center: [-2.0, -2.0], radius: 0.4, z_range: [-5, 5], fixed: true}
+  - {type: cylinder, center: [-2.0, -4.0], radius: 0.4, z_range: [-5, 5], fixed: true}
+  - {type: cylinder, center: [-4.0, 0.0], radius: 0.4, z_range: [-5, 5], fixed: true}
+  - {type: cylinder, center: [-3.0, 0.0], radius: 0.4, z_range: [-5, 5], fixed: true}
+  - {type: cylinder, center: [-1.0, 0.0], radius: 0.4, z_range: [-5, 5], fixed: true}
+  - {type: cylinder, center: [0.0, 0.0], radius: 0.4, z_range: [-5, 5], fixed: true}
+  - {type: cylinder, center: [-2.0, 4.0], radius: 0.4, z_range: [-5, 5], fixed: true}
+  - {type: cylinder, center: [-1.0, 4.0], radius: 0.4, z_range: [-5, 5], fixed: true}
+  - {type: cylinder, center: [0.0, 4.0], radius: 0.4, z_range: [-5, 5], fixed: true}
+  #- {type: cylinder, center: [0.0, 2.0], radius: 0.4, z_range: [-5, 5], fixed: true}
+  - {type: cylinder, center: [3.0, 2.0], radius: 0.4, z_range: [-5, 5], fixed: true}
+  - {type: cylinder, center: [-2.0, 2.0], radius: 0.4, z_range: [-5, 5], fixed: true}
+  - {type: cylinder, center: [-1.0, 2.0], radius: 0.4, z_range: [-5, 5], fixed: true}
+
+  - {type: cylinder, center: [2.8, -3.0], radius: 0.2, z_range: [-5, 5], fixed: true} 
+  - {type: cylinder, center: [2.4562, -1.941], radius: 0.2, z_range: [-5, 5], fixed: true}
+  - {type: cylinder, center: [1.5562, -1.288], radius: 0.2, z_range: [-5, 5], fixed: true} 
+  - {type: cylinder, center: [0.4437, -1.288], radius: 0.2, z_range: [-5, 5], fixed: true}
+  - {type: cylinder, center: [-0.456, -4.058], radius: 0.2, z_range: [-5, 5], fixed: true} 
+  - {type: cylinder, center: [0.4437, -4.711], radius: 0.2, z_range: [-5, 5], fixed: true}
+  - {type: cylinder, center: [1.5562, -4.711], radius: 0.2, z_range: [-5, 5], fixed: true}
+  - {type: cylinder, center: [2.4562, -4.058], radius: 0.2, z_range: [-5, 5], fixed: true}
+  - {type: cylinder, center: [-0.8,-3.0], radius: 0.2, z_range: [-5, 5], fixed: true}
+
+goals:
+  - {center: [4.0, 4.0, 3.0], radius: 0.3, time_window: [0.0, 20.0]}
+  - {center: [-2.0, 0.0, 0.0], radius: 0.3, time_window: [20.0, 33.0]}
+
+  - {center: [1.0, -3.0, -2.5], radius: 0.3, time_window: [33.0, 47.0], dwell: 2.0,
+     motion: {type: circle, radius: 1.0, omega: 0.5, phase: 0.0}}
+# task parameters
+task:
+  start_delay: 1.0      # delay (s) before the first goal is sent after the node starts
+  dwell: 0.0            # default dwell time of goals (s), 0 means done on entry; a goal can override it with its own dwell
+  horizon: 47.0         # total task time (s) = RL episode length (horizon / 0.2 s steps); must cover the time window of the last goal
+  timeout: 60.0         # the run fails if not all goals are completed after this time
+  robot_radius: 0.2     # body safety radius (m), the only place it is set. Used for:
+                        #   - the static safety constraint of MPPI (at least this far from obstacles / walls)
+                        #   - collision check: vehicle center closer than this to an obstacle (pillar / box) surface counts as a collision
+                        #     (walls / floor / ceiling are not collisions; leaving the room is counted separately as "out of room")
+                        # vehicle radius including propellers, plus a margin

@@ -1,0 +1,94 @@
+{
+  "task": "RandA",
+  "model": "randa1",
+  "n_runs": 1,
+  "seeds": [
+    0
+  ],
+  "success_rate": 1.0,
+  "success_task_logic_rate": 1.0,
+  "rho": {
+    "mean": 0.02451929660615354,
+    "std": 0.0,
+    "min": 0.02451929660615354,
+    "median": 0.02451929660615354,
+    "max": 0.02451929660615354,
+    "n_nan": 0
+  },
+  "rho_parts": {
+    "safety": {
+      "mean": 0.02451929660615354,
+      "min": 0.02451929660615354
+    },
+    "G1": {
+      "mean": 0.2594564211709974,
+      "min": 0.2594564211709974
+    },
+    "G2": {
+      "mean": 0.23099278680861485,
+      "min": 0.23099278680861485
+    },
+    "G3": {
+      "mean": 0.26143814041311164,
+      "min": 0.26143814041311164
+    }
+  },
+  "collision_runs": 0,
+  "min_clear": 0.22451929660615355,
+  "time_allocation": {
+    "G1": {
+      "critic_t_mean": 13.48713302984875,
+      "critic_t_std": 0.0,
+      "reached": 1,
+      "deviation_mean": 0.012866970151250712,
+      "abs_deviation_mean": 0.012866970151250712,
+      "abs_deviation_max": 0.012866970151250712,
+      "in_window": 1
+    },
+    "G2": {
+      "critic_t_mean": 23.914976917584465,
+      "critic_t_std": 0.0,
+      "reached": 1,
+      "deviation_mean": 0.005023082415537061,
+      "abs_deviation_mean": 0.005023082415537061,
+      "abs_deviation_max": 0.005023082415537061,
+      "in_window": 1
+    },
+    "G3": {
+      "critic_t_mean": 33.00818825425142,
+      "critic_t_std": 0.0,
+      "reached": 1,
+      "deviation_mean": 0.011811745748580904,
+      "abs_deviation_mean": 0.011811745748580904,
+      "abs_deviation_max": 0.011811745748580904,
+      "in_window": 1
+    }
+  },
+  "control_cycle": {
+    "steps": 2449,
+    "mean": 2.3043788742345477,
+    "p99_max_over_runs": 3.8674607999882933,
+    "max": 5.254669999885664,
+    "over_budget": 0,
+    "over_budget_ratio": 0.0,
+    "rl_max": 1.1162389998844446,
+    "mppi_max": 4.439527999920756,
+    "warmup_ms_first_run": 168.17271299998993,
+    "critic_mcmc_ms_mean": 41.870104999929936,
+    "critic_mcmc_ms_max": 41.870104999929936,
+    "pooled": {
+      "n": 2449,
+      "mean": 2.3043788742345477,
+      "std": 0.3810703053068055,
+      "p50": 2.1650059999274163,
+      "p95": 2.9877256000418124,
+      "p99": 3.8674607999882933,
+      "max": 5.254669999885664,
+      "over_budget": 0,
+      "over_budget_ratio": 0.0
+    }
+  },
+  "rho_per_seed": [
+    0.02451929660615354
+  ]
+}

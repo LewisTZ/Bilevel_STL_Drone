@@ -1,0 +1,4 @@
+goal,window_start_s,window_end_s,dwell_s,critic_t_s,actual_arrival_s,dwell_done_s,deviation_s,in_window
+G1,0,20,0,13.487,13.500,13.500,0.013,1
+G2,20,33,0,23.915,23.920,23.920,0.005,1
+G3,33,47,2,33.008,33.020,35.020,0.012,1

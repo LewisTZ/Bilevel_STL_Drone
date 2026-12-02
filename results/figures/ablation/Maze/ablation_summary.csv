@@ -1,0 +1,10 @@
+method,mode,stage,config,runs,success,success_rate,rho_mean,rho_std,collision_runs
+High-level planner only,rl,1,0 moving obstacles,20,20,100.0,0.050545574522504175,0.034099895315203556,0
+High-level planner only,rl,2,1 moving obstacle,20,15,75.0,0.04745683834467502,0.03911732540696862,5
+High-level planner only,rl,3,2 moving obstacles,20,11,55.00000000000001,0.04621256147325177,0.02872919210544452,9
+Low-level controller only,mppi,1,0 moving obstacles,20,0,0.0,,,10
+Low-level controller only,mppi,2,1 moving obstacle,20,0,0.0,,,11
+Low-level controller only,mppi,3,2 moving obstacles,20,0,0.0,,,12
+Full framework,full,1,0 moving obstacles,20,20,100.0,0.05280458993113355,0.037344656274161434,0
+Full framework,full,2,1 moving obstacle,20,20,100.0,0.04154131557388282,0.03557181458194286,0
+Full framework,full,3,2 moving obstacles,20,20,100.0,0.04035213335029765,0.03101062598268475,0

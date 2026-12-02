@@ -1,0 +1,81 @@
+{
+  "task": "Circle",
+  "model": "circle1",
+  "n_runs": 1,
+  "seeds": [
+    0
+  ],
+  "success_rate": 1.0,
+  "success_task_logic_rate": 1.0,
+  "rho": {
+    "mean": 0.07010029776579152,
+    "std": 0.0,
+    "min": 0.07010029776579152,
+    "median": 0.07010029776579152,
+    "max": 0.07010029776579152,
+    "n_nan": 0
+  },
+  "rho_parts": {
+    "safety": {
+      "mean": 0.07010029776579152,
+      "min": 0.07010029776579152
+    },
+    "G1": {
+      "mean": 0.14551144072303873,
+      "min": 0.14551144072303873
+    },
+    "G2": {
+      "mean": 0.1639051710703803,
+      "min": 0.1639051710703803
+    }
+  },
+  "collision_runs": 0,
+  "min_clear": 0.23010029776579152,
+  "time_allocation": {
+    "G1": {
+      "critic_t_mean": 4.012533666129619,
+      "critic_t_std": 0.0,
+      "reached": 1,
+      "deviation_mean": 0.007466333870381092,
+      "abs_deviation_mean": 0.007466333870381092,
+      "abs_deviation_max": 0.007466333870381092,
+      "in_window": 1
+    },
+    "G2": {
+      "critic_t_mean": 17.796259179189676,
+      "critic_t_std": 0.0,
+      "reached": 1,
+      "deviation_mean": 0.0037408208103251184,
+      "abs_deviation_mean": 0.0037408208103251184,
+      "abs_deviation_max": 0.0037408208103251184,
+      "in_window": 1
+    }
+  },
+  "control_cycle": {
+    "steps": 1599,
+    "mean": 2.3639338248915527,
+    "p99_max_over_runs": 4.38012534002837,
+    "max": 5.888174999995499,
+    "over_budget": 0,
+    "over_budget_ratio": 0.0,
+    "rl_max": 1.3639459999694736,
+    "mppi_max": 5.145912999978464,
+    "warmup_ms_first_run": 161.8604889999915,
+    "critic_mcmc_ms_mean": 76.73974900001213,
+    "critic_mcmc_ms_max": 76.73974900001213,
+    "pooled": {
+      "n": 1599,
+      "mean": 2.3639338248915527,
+      "std": 0.4741802941010441,
+      "p50": 2.1948660000816744,
+      "p95": 3.269438300048932,
+      "p99": 4.38012534002837,
+      "max": 5.888174999995499,
+      "over_budget": 0,
+      "over_budget_ratio": 0.0
+    }
+  },
+  "rho_per_seed": [
+    0.07010029776579152
+  ]
+}

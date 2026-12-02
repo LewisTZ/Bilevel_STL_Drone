@@ -1,0 +1,42 @@
+# Task: pick-up -> delivery -> back to the checkpoint (4 m x 3 m room)
+#
+#   φ = G_[0,T] (distance to obstacles / walls >= robot_radius)
+#     ∧ F_[0,12]  G_[0,2] in(G1)                     pick-up: reach G1 within 12 s and stay 2 s       (nested FG)
+#     ∧ F_[6,24]  G_[0,2] in(G2)                     delivery: reach G2 within 6-24 s and stay 2 s     (nested FG)
+#     ∧ (¬in(G3)) U (dwell in G2 done)               the checkpoint G3 must not be entered before delivery  (Until)
+#     ∧ F_[12,38] G_[0,2] in(G3)                     finally reach G3 and stay 2 s                      (nested FG)
+#
+#   G3 is a "checkpoint" spanning the lower corridor (x in [-0.3, 0.3], y in [-1.45, -0.45], full height); the straight line from the start to G1 passes through it:
+#   on the way to pick-up and delivery the vehicle must go around it on the north side; entering is only allowed after delivery.
+#   At V_PLAN = 0.8 m/s it takes at least about 4.5 + 2 + 3 + 2 + 3 + 2 ≈ 17 s, so the time windows leave a margin; horizon 40 s, timeout 55 s
+room:
+  x: [-2.0, 2.0]
+  y: [-1.5, 1.5]
+  z: [0.0, 3.0]
+
+  walls: true
+
+start: [1.5, -1.0, 1.0]
+start_range: [[1.3, 1.7], [-1.2, -0.8], [0.8, 1.2]]
+# box:      center [x, y, z], size [sx, sy, sz]
+# cylinder: center [x, y], radius, z_range [z_min, z_max]
+obstacles:
+#fixed ones
+  ##for goals
+  - {type: box, center: [-1.4, -1.0, 0.1], size: [0.4, 0.4, 0.2], fixed: true}
+  - {type: box, center: [-1.4,  1.0, 0.1], size: [0.4, 0.4, 0.2], fixed: true}
+  ##obstacles
+  - {type: box, center: [-1.2,  0.0, 1.5], size: [0.3, 0.3, 3.0], fixed: true}   # between G1 and G2, passed on the right
+  - {type: box, center: [-0.3,  0.6, 1.5], size: [0.3, 0.3, 3.0], fixed: true}   # on the way from G2 to G3
+  - {type: box, center: [ 1.0,  0.3, 1.5], size: [0.8, 0.3, 3.0], fixed: true}   # north of the start, restricts the detour
+
+goals:
+  - {center: [-1.4, -1.0, 1.0], radius: 0.2, time_window: [0.0, 14.0], dwell: 2.0}    # G1 pick-up
+  - {center: [-1.4,  1.0, 1.0], radius: 0.2, time_window: [6.0, 26.0], dwell: 2.0}    # G2 delivery
+  - {center: [ 0.0, -0.95, 1.5], size: [0.6, 1.0, 3.0], time_window: [12.0, 40.0], dwell: 2.0, until: true}  # G3 checkpoint
+
+task:
+  dwell: 0.0
+  horizon: 40.0
+  timeout: 55.0
+  robot_radius: 0.16

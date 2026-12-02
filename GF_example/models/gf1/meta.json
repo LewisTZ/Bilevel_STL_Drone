@@ -1,0 +1,19 @@
+{
+  "obs_dim": 19,
+  "n_layers": 4,
+  "dt_rl": 0.2,
+  "a_max": 1.5,
+  "v_max": 1.0,
+  "dwell_steps": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "T_steps": 250,
+  "rl_goal_at_center": true
+}

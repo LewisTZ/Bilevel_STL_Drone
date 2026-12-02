@@ -1,0 +1,29 @@
+room:
+  x: [-2.0, 2.0]
+  y: [-1.5, 1.5]
+  z: [0.0, 3.0]
+  ##there is also a 0.2m thick wall around the room, so the actual flying space is [-4.8, 4.8] in x/y/z
+  walls: true
+
+start: [-1.5, 1.0, 1.0] 
+start_range: [[-1.6, -1.4], [0.9, 1.1], [0.9, 1.1]]   
+# box:      center [x, y, z], size [sx, sy, sz]
+# cylinder: center [x, y], radius, z_range [z_min, z_max]
+obstacles:
+#fixed ones
+  ##for goals
+  ##obstacles
+  - {type: box, center: [0.0, 1.0, 1.5], size: [0.4, 0.4, 3], fixed: true}
+  - {type: box, center: [-1.5, -1.0, 1.5], size: [0.4, 0.4, 3], fixed: true}
+
+goals:
+  - {center: [1.5, 1.0, 1.0], radius: 0.2, time_window: [0.0, 10.0]}
+  - {center: [0.0, -0.7, 1.0], radius: 0.2, time_window: [10.0, 25.0], dwell: 5.0,
+     motion: {type: circle, radius: 0.5, omega: 0.5, phase: 0.1}}
+# task parameters
+task:
+  start_delay: 0.0      # delay (s) before the first goal is sent after the node starts
+  dwell: 0.0            # default dwell time of goals (s), 0 means done on entry; a goal can override it with its own dwell
+  horizon: 30.0         # total task duration (s) = RL episode length; must cover the time window of the last goal
+  timeout: 35.0         # the task fails if not all goals are completed within this time
+  robot_radius: 0.16    # vehicle safety radius (m), the only place where it is set. Used for:

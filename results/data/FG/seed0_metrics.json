@@ -1,0 +1,123 @@
+{
+  "task": "FG",
+  "seed": 0,
+  "model": "fg1",
+  "dr": false,
+  "success": true,
+  "success_task_logic": true,
+  "rho": 0.04355414497204349,
+  "rho_parts": {
+    "safety": 0.04355414497204349,
+    "G1": 0.06428742834458387,
+    "G2": 0.04683109016465589,
+    "G3": 0.1794781816146796
+  },
+  "goals_reached": 3,
+  "n_goals": 3,
+  "time_allocation": [
+    {
+      "goal": "G1",
+      "window": [
+        0.0,
+        30.0
+      ],
+      "dwell": 3.0,
+      "critic_t": 1.6057620533080887,
+      "actual_start": 1.8200000000000003,
+      "actual_done": 4.82,
+      "deviation": 0.21423794669191154,
+      "in_window": true,
+      "eval_start": 1.82,
+      "eval_done": 4.84
+    },
+    {
+      "goal": "G2",
+      "window": [
+        0.0,
+        30.0
+      ],
+      "dwell": 3.0,
+      "critic_t": 8.06299464298258,
+      "actual_start": 8.08,
+      "actual_done": 11.08,
+      "deviation": 0.017005357017419342,
+      "in_window": true,
+      "eval_start": 8.0,
+      "eval_done": 11.0
+    },
+    {
+      "goal": "G3",
+      "window": [
+        0.0,
+        30.0
+      ],
+      "dwell": 3.0,
+      "critic_t": 13.45287199268089,
+      "actual_start": 13.46,
+      "actual_done": 16.46,
+      "deviation": 0.007128007319110452,
+      "in_window": true,
+      "eval_start": 13.459999999999999,
+      "eval_done": 16.46
+    }
+  ],
+  "control_cycle": {
+    "budget_ms": 20.0,
+    "warmup_ms": 135.54121700008182,
+    "total": {
+      "n": 1599,
+      "mean": 2.3752111081925196,
+      "std": 0.5489464688994456,
+      "p50": 2.2558579998985806,
+      "p95": 3.4620897000536384,
+      "p99": 4.636086459961461,
+      "max": 5.916423000030591,
+      "over_budget": 0,
+      "over_budget_ratio": 0.0
+    },
+    "total_rl_cycles": {
+      "n": 83,
+      "mean": 3.154197879518824,
+      "std": 0.774616985478971,
+      "p50": 2.884136000034232,
+      "p95": 4.975335099993568,
+      "p99": 5.796449620029306,
+      "max": 5.916423000030591,
+      "over_budget": 0,
+      "over_budget_ratio": 0.0
+    },
+    "rl": {
+      "n": 83,
+      "mean": 0.8057995421618709,
+      "std": 0.24492855540331088,
+      "p50": 0.7636639999191175,
+      "p95": 1.294989799941959,
+      "p99": 1.5884583000001837,
+      "max": 1.6083310000567508,
+      "over_budget": 0,
+      "over_budget_ratio": 0.0
+    },
+    "mppi": {
+      "n": 1599,
+      "mean": 2.0694566729197867,
+      "std": 0.4209529258913728,
+      "p50": 1.984244000027502,
+      "p95": 2.8360470000393434,
+      "p99": 3.762770400076074,
+      "max": 4.839945999947304,
+      "over_budget": 0,
+      "over_budget_ratio": 0.0
+    },
+    "critic_mcmc_ms": 22.39392499996029
+  },
+  "collisions": 0,
+  "min_clear": 0.19355414497204348,
+  "robot_radius": 0.15,
+  "out_of_room": 0,
+  "until_violations": 0,
+  "t_end": 16.46,
+  "path_len": 6.713605896958725,
+  "max_speed": 1.0,
+  "mean_speed": 0.4080651309497884,
+  "success_rlmppi": true
+}

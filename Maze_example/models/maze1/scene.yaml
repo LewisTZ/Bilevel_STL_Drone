@@ -1,0 +1,56 @@
+
+
+room:
+  x: [-5.0, 5.0]
+  y: [-5.0, 5.0]
+  z: [-5.0, 5.0]
+  ##there is also a 0.2m thick wall around the room, so the actual flying space is [-4.8, 4.8] in x/y/z
+  walls: true
+
+start: [-4.7, 4.7, -4.7]   # start position
+
+# box:      center [x, y, z], size [sx, sy, sz]
+# cylinder: center [x, y], radius, z_range [z_min, z_max]
+obstacles:
+#fixed ones
+  - {type: box, center: [0.0, 0.0, 4.0], size: [0.6, 10.0, 2.0], fixed: true}
+  - {type: box, center: [-2.5, 2.3, -1.0], size: [5.0, 1.0, 8.0], fixed: true}
+  - {type: cylinder, center: [-1.0, -1.2], radius: 0.4, z_range: [-3, 5], fixed: true}
+  - {type: cylinder, center: [-3.0, 0.4], radius: 0.5, z_range: [-3, 5], fixed: true}
+  - {type: cylinder, center: [-2.0, -2.0], radius: 0.2, z_range: [-3, 5], fixed: true}
+  - {type: cylinder, center: [4.0, 0.4], radius: 1.0, z_range: [-5, 5], fixed: true}
+  - {type: cylinder, center: [1.0, 0.8], radius: 0.4, z_range: [-3, 5], fixed: true}  
+  - {type: cylinder, center: [-5.0, -1.0], radius: 1.0, z_range: [-5, 5], fixed: true}  
+  - {type: box, center: [0.0, 0.0, -1.4], size: [0.6, 10.0, 3.2], fixed: true}
+  - {type: cylinder, center: [2.6, -5.0], radius: 0.6, z_range: [-5, 5], fixed: true}
+  - {type: cylinder, center: [2.2, 1.8], radius: 0.7, z_range: [-5, 5], fixed: true}
+  - {type: cylinder, center: [-2.2, 5.0], radius: 1.0, z_range: [-5, 5], fixed: true} 
+  - {type: cylinder, center: [3.0, -2.6], radius: 0.7, z_range: [-5, 5], fixed: true} 
+
+moving_obstacles:
+  - {type: cylinder, radius: 0.5, z_range: [-5, 5], path: [[-1, -3.0], [-4.5, -3.0]], speed: 0.8, offset: nan}
+  - {type: cylinder, radius: 0.2, z_range: [-5, 5], path: [[1.2, -0.2], [1.2, -4.8]], speed: 1.0, offset: nan}
+# visited in order; each goal region must be entered within its time_window [t_start, t_end] (seconds from the task start).
+# goal region: sphere {center, radius} or box {center, size: [sx, sy, sz]}
+# task.dwell = 0: done on entry, STL: F_[a, b] (inside Gi)
+# task.dwell > 0: must also stay dwell seconds, STL: F_[a, b-dwell] G_[0, dwell] (inside Gi)
+# until: true (optional): must not be entered before its turn, STL: (not inside Gk) U (inside G(k-1)), i.e. not before all previous goals are completed
+# adding or removing goals changes the network input size and requires retraining
+goals:
+  - {center: [4.0, 4.0, 4.0], radius: 0.2, time_window: [0.0, 23.0],  sampling_window: [21.0, 22.0]}
+  - {center: [-3.5, -4.5, -3.5], radius: 0.2, time_window: [23.0, 51.0], sampling_window: [48.0, 49.0]}
+  - {center: [4.0, -4.0, -3.8], radius: 0.2, time_window: [51.0, 72.0], sampling_window: [69.0, 71.0]}
+##last landing region
+  - {center: [0.0, 0.0, -4.0], size: [0.6, 10.0, 2.0], time_window: [72.0, 86.0], sampling_window: [82.0, 85.0], until: true}   # landing zone
+
+# task parameters
+task:
+  start_delay: 1.0      # delay (s) before the first goal is sent after the node starts
+  dwell: 0.0            # time each goal must be stayed in (s); 0 = done on entry
+  horizon: 85.0         # total task time (s) = RL episode length (horizon / 0.2 s steps); must cover the time window of the last goal
+  timeout: 90.0         # the run fails if not all goals are completed after this time
+  robot_radius: 0.2     # body safety radius (m), the only place it is set. Used for:
+                        #   - the static safety constraint of MPPI (at least this far from obstacles / walls)
+                        #   - collision check: vehicle center closer than this to an obstacle (pillar / box) surface counts as a collision
+                        #     (walls / floor / ceiling are not collisions; leaving the room is counted separately as "out of room")
+                        # vehicle radius including propellers, plus a margin

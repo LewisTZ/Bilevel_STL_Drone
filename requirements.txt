@@ -1,0 +1,10 @@
+# Python 3.10 (tested). GPU: NVIDIA + CUDA 12 driver. CPU only: replace the first line with  jax==0.6.2
+jax[cuda12]==0.6.2
+flax==0.10.7
+optax==0.2.6
+numpy==2.2.6
+scipy==1.15.3
+pyyaml>=6.0
+matplotlib>=3.8
+# optional, only for recording videos (record_sim_videos.py --video-seeds 1); also needs ffmpeg
+# pyvista==0.49.2

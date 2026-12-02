@@ -1,0 +1,10 @@
+method,mode,stage,config,runs,success,success_rate,rho_mean,rho_std,collision_runs
+High-level planner only,rl,1,ω = 0 rad/s,20,0,0.0,,,0
+High-level planner only,rl,2,ω = 0.1 rad/s,20,0,0.0,,,0
+High-level planner only,rl,3,ω = 0.5 rad/s,20,0,0.0,,,0
+Low-level controller only,mppi,1,ω = 0 rad/s,20,7,35.0,0.02886269784787321,0.004392802685906396,0
+Low-level controller only,mppi,2,ω = 0.1 rad/s,20,1,5.0,0.0243591145986371,0.0,5
+Low-level controller only,mppi,3,ω = 0.5 rad/s,20,7,35.0,0.001290767363952632,0.0010376233068540796,0
+Full framework,full,1,ω = 0 rad/s,20,20,100.0,0.02867152918223228,0.002788350684158035,0
+Full framework,full,2,ω = 0.1 rad/s,20,20,100.0,0.02867152918223228,0.002788350684158035,0
+Full framework,full,3,ω = 0.5 rad/s,20,20,100.0,0.02867152918223228,0.002788350684158035,0

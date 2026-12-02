@@ -1,0 +1,98 @@
+{
+  "task": "Until",
+  "model": "until1",
+  "n_runs": 1,
+  "seeds": [
+    0
+  ],
+  "success_rate": 1.0,
+  "success_task_logic_rate": 1.0,
+  "rho": {
+    "mean": 0.04272770004325252,
+    "std": 0.0,
+    "min": 0.04272770004325252,
+    "median": 0.04272770004325252,
+    "max": 0.04272770004325252,
+    "n_nan": 0
+  },
+  "rho_parts": {
+    "safety": {
+      "mean": 0.04272770004325252,
+      "min": 0.04272770004325252
+    },
+    "G1": {
+      "mean": 0.07811515198374794,
+      "min": 0.07811515198374794
+    },
+    "G2": {
+      "mean": 0.08192606636663617,
+      "min": 0.08192606636663617
+    },
+    "G3": {
+      "mean": 0.29613984086289236,
+      "min": 0.29613984086289236
+    },
+    "until_G3": {
+      "mean": 0.08192606636663617,
+      "min": 0.08192606636663617
+    }
+  },
+  "collision_runs": 0,
+  "min_clear": 0.20272770004325252,
+  "time_allocation": {
+    "G1": {
+      "critic_t_mean": 4.2789707458935,
+      "critic_t_std": 0.0,
+      "reached": 1,
+      "deviation_mean": 0.0010292541065002325,
+      "abs_deviation_mean": 0.0010292541065002325,
+      "abs_deviation_max": 0.0010292541065002325,
+      "in_window": 1
+    },
+    "G2": {
+      "critic_t_mean": 9.165285207181068,
+      "critic_t_std": 0.0,
+      "reached": 1,
+      "deviation_mean": 0.014714792818931954,
+      "abs_deviation_mean": 0.014714792818931954,
+      "abs_deviation_max": 0.014714792818931954,
+      "in_window": 1
+    },
+    "G3": {
+      "critic_t_mean": 13.647316688656714,
+      "critic_t_std": 0.0,
+      "reached": 1,
+      "deviation_mean": 0.012683311343286263,
+      "abs_deviation_mean": 0.012683311343286263,
+      "abs_deviation_max": 0.012683311343286263,
+      "in_window": 1
+    }
+  },
+  "control_cycle": {
+    "steps": 2099,
+    "mean": 2.043941668414463,
+    "p99_max_over_runs": 3.415902359945448,
+    "max": 4.778280999971685,
+    "over_budget": 0,
+    "over_budget_ratio": 0.0,
+    "rl_max": 1.3889150000068184,
+    "mppi_max": 4.085520999979053,
+    "warmup_ms_first_run": 146.75533400009044,
+    "critic_mcmc_ms_mean": 32.914291999986744,
+    "critic_mcmc_ms_max": 32.914291999986744,
+    "pooled": {
+      "n": 2099,
+      "mean": 2.043941668414463,
+      "std": 0.3524657608065158,
+      "p50": 1.9360610000376255,
+      "p95": 2.729915699933372,
+      "p99": 3.415902359945448,
+      "max": 4.778280999971685,
+      "over_budget": 0,
+      "over_budget_ratio": 0.0
+    }
+  },
+  "rho_per_seed": [
+    0.04272770004325252
+  ]
+}
