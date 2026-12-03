@@ -136,10 +136,6 @@ Figures of one run (`results/figures/<task>/seed<N>_*.pdf`):
 - `realtime`: computation time of every control cycle against the 20 ms budget;
 - `traj3d`: 3D flight path with its ground projection, obstacles and goal regions.
 
-<p align="center">
-  <img src="assets/images/Until_traj3d.png" width="380">
-  <img src="assets/images/Maze_traj3d.png" width="380">
-</p>
 
 Every figure is drawn from CSV/JSON files in `results/data/`; `results/figures/README.md` lists which data file and
 which function produce each figure. The raw data of the 20-seed statistics and of the ablation are not part of the
