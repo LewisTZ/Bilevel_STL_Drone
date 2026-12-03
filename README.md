@@ -78,7 +78,6 @@ control cycles measured on an RTX 4080 Laptop GPU. Reference figures: [`results/
 | Low-level controller only (MPPI, fixed arrival times) | 0 / 0 / 0 % | 35 / 5 / 35 % |
 | **Full framework** | **100 / 100 / 100 %** | **100 / 100 / 100 %** |
 
-<p align="center"><img src="assets/images/success_rate.png" width="600"></p>
 
 ## Requirements
 
