@@ -89,7 +89,7 @@ control cycles measured on an RTX 4080 Laptop GPU. Reference figures: [`results/
 ## Installation
 
 ```bash
-git clone <this repository> Drone
+git clone https://github.com/LewisTZ/Bilevel_STL_Drone.git Drone
 cd Drone
 conda create -n stl python=3.10 -y
 conda activate stl
